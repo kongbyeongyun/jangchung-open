@@ -213,6 +213,8 @@ html,body{margin:0;background:#24282e}
 .op button:focus-visible{outline:3px solid #8fb4e6;outline-offset:2px}
 .lx,.lx *{cursor:pointer}
 .lx .la{min-height:calc(var(--app-h,100vh)/var(--page-zoom))} /* 회사 정보 줄이 없어 화면 가운데로 */
+/* 왼쪽 세로메뉴바(16~100px) 자리: 화면이 줄어도 메뉴바 크기는 그대로라 그만큼 되돌려 비운다 */
+@media (min-width:801px){.lx .lx-top,.lx .lx-grid{padding-left:calc(124px/var(--fit,1)/var(--page-zoom))}}
 @media (max-width:800px){
   .op{padding:56px 24px 28px}
   .op h2{font-size:29px;margin-bottom:40px}
@@ -227,7 +229,8 @@ html,body{margin:0;background:#24282e}
   .lx .lx-art svg{position:static;display:block;width:100%;height:auto}
   .lx .lx-form{order:4;margin:14px 0 0;padding:0;width:auto;max-width:none}
   .lx .lx-feat{order:5;display:flex;flex-direction:column;gap:18px;margin:36px 0 0;padding:0;width:auto}
-  .lx .la-strip{padding:12px 20px 18px;font-size:16px}
+  .lx .la-strip{padding:12px 14px 18px 124px;font-size:16px} /* 왼쪽 아래는 메뉴바 여는 단추 자리 */
+  .lx .la-pill{padding:15px 14px 15px 18px;gap:8px;white-space:nowrap}
   .lx .la{padding:90px 20px 60px}
   .la h2{font-size:32px;margin-bottom:36px}
   .la-ask form{padding:8px 8px 8px 16px}
@@ -235,6 +238,8 @@ html,body{margin:0;background:#24282e}
   .la-ask button{height:50px;padding:0 16px}
   .la-ask > p{word-break:keep-all;text-wrap:balance}
 }
+@media (max-width:379px){.lx .la-strip{font-size:14.5px}.lx .la-pill svg{width:18px;height:18px}}
+@media (max-width:340px){.lx .la-strip{font-size:12px}}
 </style>
 </head>
 <body>
@@ -260,22 +265,31 @@ html,body{margin:0;background:#24282e}
   function fit(){
     var w=window.outerWidth>0?window.outerWidth:window.innerWidth,phone=window.innerWidth<=800,r=document.documentElement
     var z=phone?1:Math.min(1,Math.max(.6,w/1920)),o=Math.min(1.6,Math.max(.8,w/1440))
-    r.style.zoom=z;r.style.setProperty('--app-h',window.innerHeight/z+'px')
+    r.style.zoom=z;r.style.setProperty('--fit',z);bar(z);r.style.setProperty('--app-h',window.innerHeight/z+'px')
     r.style.setProperty('--fit-up',phone?1:o/z);r.style.setProperty('--keep-old',phone?1:Math.min(1,o)/z)
     if(z<1)r.setAttribute('data-zoomed','');else r.removeAttribute('data-zoomed')
   }
+  // 계열사 공통 세로메뉴바: 화면이 통째로 줄어도 메뉴바는 다른 계열사 화면과 같은 크기로, 맨 위 줄 바로 아래에
+  var dock=null
+  function bar(z){
+    if(!dock)return
+    dock.style.zoom=1/z
+    dock.shadowRoot.querySelector('.dock').style.setProperty('--dock-top',Math.round(document.querySelector('.lx-top').offsetHeight*z*(parseFloat(getComputedStyle(lx).zoom)||1)+16)+'px')
+  }
   fit();window.addEventListener('resize',fit)
+  window.addEventListener('DOMContentLoaded',function(){var m=window.CommonBrandDock&&CommonBrandDock.mount({left:16});if(m){dock=m.host;fit()}})
   // 내려온 만큼 밝아지는 질문 화면(web/src/components/LoginAsk.tsx 와 같은 셈)
   var ask=document.getElementById('ask'),lx=document.querySelector('.lx')
   function part(t,a,b){return String(Math.min(1,Math.max(0,(t-a)/(b-a))))}
   function paint(){var t=1-ask.getBoundingClientRect().top/window.innerHeight;lx.style.setProperty('--la-light',part(t,.12,.58));lx.style.setProperty('--la-in',part(t,.4,.75))}
   paint();window.addEventListener('scroll',function(){requestAnimationFrame(paint)},{passive:true});window.addEventListener('resize',paint)
   var d=document.getElementById('op')
-  function open(e){if(d.contains(e.target))return;e.preventDefault();e.stopPropagation();if(e.target.closest&&e.target.closest('.la-strip')){ask.scrollIntoView({behavior:'smooth',block:'start'});return}if(!d.open)d.showModal()}
+  function open(e){if(d.contains(e.target)||(dock&&e.composedPath().indexOf(dock)>-1))return;e.preventDefault();e.stopPropagation();if(e.target.closest&&e.target.closest('.la-strip')){ask.scrollIntoView({behavior:'smooth',block:'start'});return}if(!d.open)d.showModal()}
   document.addEventListener('click',open,true)
   document.addEventListener('submit',open,true)
   document.getElementById('op-ok').addEventListener('click',function(){d.close()})
 })()
 </script>
+<script src="/common-brand-dock/brand-dock.js?v=99091dea" data-auto="false" defer></script>
 </body>
 </html>
