@@ -19,7 +19,7 @@
   {id:'education',name:'교육진흥원',sub:'실무교육·교육 수강권',image:'kahe-logo.png',description:'교육과정을 살펴보거나 수강권을 이용하세요',children:[
    {name:'한국공동주택교육진흥원',desc:'교육과정 안내 · 수강 신청',href:'https://www.kahe.kr/index/index.html'},
    {name:'교육 수강권 전용페이지',desc:'수강권으로 이용할 교육 살펴보기',href:'https://ticket.jjjjnate.chatgpt.site/'}]},
-  {id:'jc',isNew:true,name:'장기수선계획',sub:'장충 AI · AI 장기수선계획',href:'https://jc.nexquon.co.kr/',image:'jangchung-logo.webp',description:'장충 AI로 장기수선계획을 말과 표로 수정하고 관련 자료를 준비하세요.',features:['공사 변경과 적립계획 계산','장기수선계획서·조정 비교표 작성'],action:'장충 AI 바로가기'},
+  {id:'jc',isNew:true,name:'장기수선계획',sub:'장충 AI · AI 장기수선계획',href:'https://jc.nexquon.co.kr/',image:'jangchung-logo.webp',description:'장기수선계획 검토·조정을 대신해 드립니다. 고도화된 전문 프로그램과 전문 검토위원이 정확하게 지원합니다.',features:['공사 변경과 적립계획 계산','장기수선계획서·조정 비교표 작성'],action:'장충 AI 바로가기'},
   {id:'materials',name:'자재피아',sub:'공동주택 관리용품·자재 구매',href:'https://www.jajaeapt.com/',image:'jajaepia-logo.png',description:'공동주택 관리현장에 필요한 자재와 물품을 확인하고 구매하세요.',action:'자재피아 바로가기'},
  ];
  function mount(options={}){
@@ -29,7 +29,7 @@
   const dock=e('aside',{class:'dock','aria-label':'공동주택 관련 서비스'});
   const base=new URL(options.baseUrl||rootUrl,document.baseURI);
   const css=e('style');css.textContent=options.css||window.CommonBrandDockCSS||'';
-  if(!css.textContent){const link=e('link',{rel:'stylesheet',href:new URL('brand-dock.css?v=99091dea',base).href});shadow.append(link);dock.hidden=true;link.addEventListener('load',()=>dock.hidden=false);link.addEventListener('error',()=>{console.error('CommonBrandDock: stylesheet unavailable');instance?.destroy();});}
+  if(!css.textContent){const link=e('link',{rel:'stylesheet',href:new URL('brand-dock.css?v=03f1fd79',base).href});shadow.append(link);dock.hidden=true;link.addEventListener('load',()=>dock.hidden=false);link.addEventListener('error',()=>{console.error('CommonBrandDock: stylesheet unavailable');instance?.destroy();});}
   const top=Math.max(8,Number(options.top??script?.dataset.top??96)||96);
   dock.style.setProperty('--dock-top',top+'px');dock.style.setProperty('--dock-left',(Number(options.left??16)||16)+'px');dock.style.setProperty('--dock-z',Number(options.zIndex)||1000);
   const rail=e('div',{class:'rail'}),title=e('div',{class:'title'},'관련 서비스');
