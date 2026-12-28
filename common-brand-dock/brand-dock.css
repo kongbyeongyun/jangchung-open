@@ -86,4 +86,8 @@
 .our-ai-letters{display:block;font-family:Arial,sans-serif;font-size:20px;font-weight:900;line-height:1;letter-spacing:-1px;color:#138e81;background:linear-gradient(120deg,#109b80,#278dac);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .ai .entry{background:linear-gradient(145deg,#f0fcf7,#f3f9ff);border-color:#b9dfd6}.ai .entry:hover,.ai .entry[aria-expanded=true]{background:#e8f8f3;border-color:#89c8b7}
 
+/* Center the supplied green-and-gold logo; crop its white margins only. */
+.jc .entry .mark{position:relative;background:#fff}
+.jc .entry .mark img{position:absolute;left:50%;top:50%;width:46px;height:46px;max-width:none;max-height:none;object-fit:contain;transform:translate(-50%,-50%)}
+
 .fly-desc{word-break:keep-all}
